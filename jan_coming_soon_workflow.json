@@ -1,0 +1,181 @@
+{
+  "name": "JAN Coming Soon Montage",
+  "nodes": [
+    {
+      "parameters": {
+        "filePath": "/data/projects/01_raw_intake/upcoming_races.json"
+      },
+      "id": "read-races",
+      "name": "Read Races",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "language": "JavaScript",
+        "jsCode": "const text = Buffer.from(items[0].binary.data.data, 'base64').toString('utf8');\nconst races = JSON.parse(text);\nreturn races.map(r => ({ json: r }));"
+      },
+      "id": "parse-races",
+      "name": "Parse Races",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "unit": "seconds",
+        "amount": 2
+      },
+      "id": "wait-2s",
+      "name": "Wait 2s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "method": "POST",
+        "url": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+        "jsonParameters": true,
+        "responseFormat": "json",
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.ZAI_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "bodyParametersJson": "={{ {\n  model: 'glm-4.7',\n  messages: [\n    { role: 'system', content: 'Professional Pure News Script Mode: High energy, exactly 15 seconds. No emojis or hashtags.' },\n    { role: 'user', content: 'Race: ' + $json.name + ' | Location: ' + $json.location + ' | Time: ' + $json.time }\n  ],\n  temperature: 1.0\n} }}"
+      },
+      "id": "zai-chat",
+      "name": "Z.ai GLM-4.7",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "race_id",
+              "value": "={{$node[\"Parse Races\"].json.race_id}}"
+            },
+            {
+              "name": "script",
+              "value": "={{$json.choices[0].message.content}}"
+            },
+            {
+              "name": "script_b64",
+              "value": "={{Buffer.from($json.choices[0].message.content || '').toString('base64')}}"
+            }
+          ]
+        }
+      },
+      "id": "set-script",
+      "name": "Set Script",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [1080, 300]
+    },
+    {
+      "parameters": {
+        "command": "=printf \"%s\" \"{{$json.script_b64}}\" | base64 -d | fold -s -w 42 > /tmp/script_{{$json.race_id}}.txt && ffmpeg -f lavfi -i color=c=black:s=1280x720:d=6 -vf \"drawbox=x=0:y=h-160:w=w:h=160:color=black@0.6:t=fill,drawtext=textfile=/tmp/script_{{$json.race_id}}.txt:fontcolor=white:fontsize=24:x=50:y=h-120:line_spacing=8\" -c:v h264_nvenc -y /tmp/seg_{{$json.race_id}}.mp4"
+      },
+      "id": "render-seg",
+      "name": "Render 6s Segment",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1300, 300]
+    },
+    {
+      "parameters": {
+        "command": "ffmpeg -i \"concat:/tmp/seg_1.mp4|/tmp/seg_2.mp4|/tmp/seg_3.mp4|/tmp/seg_4.mp4|/tmp/seg_5.mp4\" -c copy -y /data/projects/04_exports/JAN_COMING_SOON.mp4",
+        "executeOnce": true
+      },
+      "id": "stitch",
+      "name": "Stitch 30s Montage",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1520, 300]
+    }
+  ],
+  "connections": {
+    "Read Races": {
+      "main": [
+        [
+          {
+            "node": "Parse Races",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Races": {
+      "main": [
+        [
+          {
+            "node": "Wait 2s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2s": {
+      "main": [
+        [
+          {
+            "node": "Z.ai GLM-4.7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Z.ai GLM-4.7": {
+      "main": [
+        [
+          {
+            "node": "Set Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Script": {
+      "main": [
+        [
+          {
+            "node": "Render 6s Segment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render 6s Segment": {
+      "main": [
+        [
+          {
+            "node": "Stitch 30s Montage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

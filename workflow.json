@@ -1,0 +1,48 @@
+[
+  {
+    "name": "January Race Montage",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "name": "Manual Trigger",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [0, 300]
+      },
+      {
+        "parameters": {
+          "jsCode": "const races = [\n  { race_id: 1, name: \"Thorndon Mile Day\", script: \"Elite sprinters collide at Trentham for the prestigious Thorndon Mile!\" },\n  { race_id: 2, name: \"January Raceday\", script: \"Pukekohe thunders to life for the massive January Raceday event!\" },\n  { race_id: 3, name: \"St Paul's Rugby\", script: \"Te Rapa hosts the heavy hitters for St Paul's Rugby!\" },\n  { race_id: 4, name: \"Wellington Anniversary\", script: \"Anniversary weekend sparks high-stakes racing action at historic Whanganui!\" },\n  { race_id: 5, name: \"Summer Racing\", script: \"Summer heat meets blistering speed at the Riccarton racing carnival!\" }\n];\nreturn races.map(r => ({ json: r }));"
+        },
+        "name": "January Race Data",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [100, 300]
+      },
+      {
+        "parameters": {
+          "command": "=printf \"%s\" \"{{$json.script}}\" | fold -s -w 42 > /tmp/script_{{$json.race_id}}.txt && ffmpeg -f lavfi -i color=c=blue:s=1280x720:d=6 -vf \"drawbox=x=0:y=ih-160:w=iw:h=160:color=black@0.6:t=fill, drawtext=textfile=/tmp/script_{{$json.race_id}}.txt:fontcolor=white:fontsize=28:x=40:y=main_h-120:line_spacing=8\" -c:v libx264 -preset superfast -y /tmp/seg_{{$json.race_id}}.mp4"
+        },
+        "name": "Production Render",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [300, 300]
+      },
+      {
+        "parameters": {
+          "command": "ffmpeg -i \"concat:/tmp/seg_1.mp4|/tmp/seg_2.mp4|/tmp/seg_3.mp4|/tmp/seg_4.mp4|/tmp/seg_5.mp4\" -c copy -y /data/projects/04_exports/JAN_COMING_SOON.mp4",
+          "executeOnce": true
+        },
+        "name": "Stitcher",
+        "type": "n8n-nodes-base.executeCommand",
+        "typeVersion": 1,
+        "position": [700, 300]
+      }
+    ],
+    "connections": {
+      "Manual Trigger": { "main": [ [ { "node": "January Race Data", "type": "main", "index": 0 } ] ] },
+      "January Race Data": { "main": [ [ { "node": "Production Render", "type": "main", "index": 0 } ] ] },
+      "Production Render": { "main": [ [ { "node": "Stitcher", "type": "main", "index": 0 } ] ] }
+    }
+  }
+]
