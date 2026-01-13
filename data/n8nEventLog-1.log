@@ -1,2 +1,0 @@
-{"__type":"$$EventMessageAudit","id":"55aa80bd-233b-4f7d-889d-50fbecca7d46","ts":"2026-01-11T23:57:49.381+00:00","eventName":"n8n.audit.user.api.created","message":"n8n.audit.user.api.created","payload":{"userId":"344cc966-0414-4826-9b45-2e2a26765df1","_email":"alex@evolutionstables.nz","_firstName":"Alex","_lastName":"Baddeley","globalRole":"global:owner"}}
-{"__type":"$$EventMessageConfirm","confirm":"55aa80bd-233b-4f7d-889d-50fbecca7d46","ts":"2026-01-11T23:57:49.381+00:00","source":{"id":"0","name":"eventBus"}}

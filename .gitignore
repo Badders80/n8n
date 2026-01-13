@@ -1,1 +1,8 @@
 central_keys.env
+credentials.json
+data/
+n8n_data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
