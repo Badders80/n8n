@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "filename": "horses-closeup/002_close-up.jpg",
+  "prompt": "Close-up of racehorse head and neck during race, intense focus in eyes, jockey's hands visible on reins, sweat glistening on coat, shallow depth of field",
+  "category": "horses-closeup",
+  "shot_type": "close-up",
+  "tags": [
+    "horse",
+    "closeup",
+    "intensity",
+    "racing",
+    "detail"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:36.464829",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

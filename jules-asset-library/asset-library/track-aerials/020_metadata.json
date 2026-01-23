@@ -1,0 +1,18 @@
+{
+  "id": 20,
+  "filename": "track-aerials/020_panoramic.jpg",
+  "prompt": "Panoramic view of entire racetrack facility, grandstands, infield, track oval, establishing shot, aerial",
+  "category": "track-aerials",
+  "shot_type": "panoramic",
+  "tags": [
+    "panoramic",
+    "facility",
+    "overview",
+    "establishing",
+    "grand"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.532235",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

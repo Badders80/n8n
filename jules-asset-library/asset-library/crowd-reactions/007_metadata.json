@@ -1,0 +1,18 @@
+{
+  "id": 7,
+  "filename": "crowd-reactions/007_medium-shot.jpg",
+  "prompt": "Crowd cheering in grandstand, excited fans, racing binoculars, colorful attire, celebration energy, medium shot",
+  "category": "crowd-reactions",
+  "shot_type": "medium-shot",
+  "tags": [
+    "crowd",
+    "fans",
+    "celebration",
+    "atmosphere",
+    "excitement"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.278258",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

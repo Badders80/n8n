@@ -1,0 +1,18 @@
+{
+  "id": 12,
+  "filename": "paddock-scenes/012_wide-shot.jpg",
+  "prompt": "Thoroughbred horse grazing in paddock, peaceful moment, green grass, natural behavior, golden hour",
+  "category": "paddock-scenes",
+  "shot_type": "wide-shot",
+  "tags": [
+    "paddock",
+    "peaceful",
+    "natural",
+    "grazing",
+    "lifestyle"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.377700",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

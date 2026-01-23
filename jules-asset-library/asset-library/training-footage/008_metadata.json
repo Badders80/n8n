@@ -1,0 +1,18 @@
+{
+  "id": 8,
+  "filename": "training-footage/008_wide-shot.jpg",
+  "prompt": "Racehorse training on track at dawn, morning mist, peaceful atmosphere, solo horse with exercise rider, cinematic lighting",
+  "category": "training-footage",
+  "shot_type": "wide-shot",
+  "tags": [
+    "training",
+    "dawn",
+    "preparation",
+    "cinematic",
+    "peaceful"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.297707",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

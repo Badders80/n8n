@@ -1,0 +1,18 @@
+{
+  "id": 16,
+  "filename": "racing-action/016_wide-shot.jpg",
+  "prompt": "Nighttime racing under floodlights, dramatic lighting, horse silhouettes, atmospheric racing conditions",
+  "category": "racing-action",
+  "shot_type": "wide-shot",
+  "tags": [
+    "night",
+    "floodlights",
+    "dramatic",
+    "atmosphere",
+    "silhouette"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.453286",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

@@ -1,0 +1,18 @@
+{
+  "id": 4,
+  "filename": "paddock-scenes/004_medium-shot.jpg",
+  "prompt": "Professional jockey in racing silks mounting horse in paddock, pre-race preparation, focused expression, colorful silks, natural lighting",
+  "category": "paddock-scenes",
+  "shot_type": "medium-shot",
+  "tags": [
+    "jockey",
+    "paddock",
+    "preparation",
+    "silks",
+    "pre-race"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.215645",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

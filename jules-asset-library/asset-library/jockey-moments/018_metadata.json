@@ -1,0 +1,18 @@
+{
+  "id": 18,
+  "filename": "jockey-moments/018_still-life.jpg",
+  "prompt": "Jockey's silks hanging in changing room, pre-race preparation area, colorful patterns, equipment detail",
+  "category": "jockey-moments",
+  "shot_type": "still-life",
+  "tags": [
+    "silks",
+    "preparation",
+    "equipment",
+    "colorful",
+    "detail"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.492746",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

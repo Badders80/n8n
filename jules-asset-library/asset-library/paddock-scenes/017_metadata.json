@@ -1,0 +1,18 @@
+{
+  "id": 17,
+  "filename": "paddock-scenes/017_still-life.jpg",
+  "prompt": "Trackside photo of racing program and betting tickets on table, racing lifestyle, color and texture",
+  "category": "paddock-scenes",
+  "shot_type": "still-life",
+  "tags": [
+    "lifestyle",
+    "betting",
+    "program",
+    "culture",
+    "texture"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.472588",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

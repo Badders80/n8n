@@ -1,0 +1,18 @@
+{
+  "id": 9,
+  "filename": "jockey-moments/009_medium-shot.jpg",
+  "prompt": "Jockey celebrating victory, arms raised, crossing finish line, triumphant expression, slow motion",
+  "category": "jockey-moments",
+  "shot_type": "medium-shot",
+  "tags": [
+    "victory",
+    "celebration",
+    "jockey",
+    "emotion",
+    "triumph"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.318481",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

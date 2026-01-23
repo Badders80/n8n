@@ -1,0 +1,18 @@
+{
+  "id": 3,
+  "filename": "track-aerials/003_aerial.jpg",
+  "prompt": "Aerial drone shot of horse racing track, multiple horses racing down the straight, overhead perspective, track patterns visible, dramatic composition",
+  "category": "track-aerials",
+  "shot_type": "aerial",
+  "tags": [
+    "aerial",
+    "track",
+    "overview",
+    "racing",
+    "drone"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:36.484026",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

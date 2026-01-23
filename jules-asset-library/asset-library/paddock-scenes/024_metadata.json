@@ -1,0 +1,18 @@
+{
+  "id": 24,
+  "filename": "paddock-scenes/024_detail.jpg",
+  "prompt": "Close-up of racing saddle and equipment, craftsmanship detail, leather texture, professional gear",
+  "category": "paddock-scenes",
+  "shot_type": "detail",
+  "tags": [
+    "equipment",
+    "saddle",
+    "craftsmanship",
+    "detail",
+    "quality"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.608760",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

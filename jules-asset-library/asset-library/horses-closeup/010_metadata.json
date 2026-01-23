@@ -1,0 +1,18 @@
+{
+  "id": 10,
+  "filename": "horses-closeup/010_extreme-closeup.jpg",
+  "prompt": "Extreme close-up of horse's eye, reflecting track and sky, artistic shot, detailed iris, contemplative mood",
+  "category": "horses-closeup",
+  "shot_type": "extreme-closeup",
+  "tags": [
+    "artistic",
+    "detail",
+    "eye",
+    "emotion",
+    "contemplative"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.338031",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}
