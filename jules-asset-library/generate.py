@@ -1,12 +1,17 @@
 import os
 import pandas as pd
 import json
-from datetime import datetime
+import yaml
+import shutil
 import logging
-from abc import ABC, abstractmethod
-import requests
-from PIL import Image, ImageDraw, ImageFont
-import time
+import argparse
+from datetime import datetime
+
+# Import modular generators
+from generators.mock import MockGenerator
+from generators.local.comfyui import ComfyUIGenerator
+from generators.api.replicate import ReplicateGenerator
+from generators.api.runway import RunwayGenerator
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -56,7 +61,7 @@ class AssetManager:
         self.df.to_csv(self.csv_path, index=False)
         logger.info(f"Saved tracking info to {self.csv_path}")
 
-    def save_metadata(self, asset_data):
+    def save_metadata(self, asset_data, gen_metadata=None):
         category = asset_data['Category']
         asset_id = asset_data['ID']
         shot_type = asset_data['Shot_Type']
@@ -76,7 +81,8 @@ class AssetManager:
             "asset_type": asset_data['Asset_Type'],
             "created_date": datetime.now().isoformat(),
             "generation_id": asset_data.get('Generation_ID', ""),
-            "status": "completed"
+            "status": "completed",
+            "generation_metadata": gen_metadata or {}
         }
 
         metadata_filename = f"{padded_id}_metadata.json"
@@ -88,66 +94,87 @@ class AssetManager:
         logger.info(f"Saved metadata for asset {asset_id} to {metadata_path}")
         return rel_path
 
-class ImageGenerator(ABC):
-    @abstractmethod
-    def generate(self, prompt, output_path):
-        pass
+def load_config(config_path):
+    if not os.path.exists(config_path):
+        # Create from templates
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        local_tmpl = os.path.join(base_dir, "generators/local/config.template.yaml")
+        api_tmpl = os.path.join(base_dir, "generators/api/config.template.yaml")
 
-class MockGenerator(ImageGenerator):
-    def generate(self, prompt, output_path):
-        logger.info(f"Mock generating image for prompt: {prompt[:50]}...")
-        # Create a simple image with text
-        img = Image.new('RGB', (1024, 1024), color=(73, 109, 137))
-        d = ImageDraw.Draw(img)
-        d.text((10, 10), f"Mock Image\nPrompt: {prompt[:100]}...", fill=(255, 255, 0))
-        img.save(output_path)
-        logger.info(f"Saved mock image to {output_path}")
-        return "mock-gen-id"
+        full_config = {}
+        if os.path.exists(local_tmpl):
+            with open(local_tmpl, 'r') as f:
+                full_config.update(yaml.safe_load(f))
+        if os.path.exists(api_tmpl):
+            with open(api_tmpl, 'r') as f:
+                full_config.update(yaml.safe_load(f))
 
-class ComfyUIGenerator(ImageGenerator):
-    def __init__(self, server_address="127.0.0.1:8188", workflow_path=None):
-        self.server_address = server_address
-        self.workflow_path = workflow_path
+        with open(config_path, 'w') as f:
+            yaml.dump(full_config, f)
+        logger.info(f"Created new config.yaml from templates at {config_path}")
+        return full_config
 
-    def generate(self, prompt, output_path):
-        logger.info(f"Connecting to ComfyUI at {self.server_address}...")
+    with open(config_path, 'r') as f:
+        return yaml.safe_load(f)
 
-        # V1.0 Implementation Plan for AB:
-        # 1. Load a workflow JSON (exported from ComfyUI)
-        # 2. Find the node with the prompt (usually a CLIPTextEncode or similar)
-        # 3. Replace the text with `prompt`
-        # 4. Send to http://{server_address}/prompt
+def get_generator(mode, provider, config):
+    if mode == 'mock':
+        return MockGenerator()
 
-        # Example Workflow interaction structure:
-        # workflow = json.load(open(self.workflow_path)) if self.workflow_path else {}
-        # workflow["6"]["inputs"]["text"] = prompt  # Example node ID
+    if mode == 'local':
+        if provider == 'comfyui':
+            return ComfyUIGenerator(config.get('comfyui', {}))
 
-        logger.warning("ComfyUI generation requires a workflow.json to be fully functional.")
-        logger.info("Falling back to Mock for this demonstration.")
+    if mode == 'api':
+        if provider == 'replicate':
+            return ReplicateGenerator(config.get('replicate', {}))
+        if provider == 'runway':
+            return RunwayGenerator(config.get('runway', {}))
 
-        mock = MockGenerator()
-        return mock.generate(prompt, output_path)
+    raise ValueError(f"Unsupported mode/provider: {mode}/{provider}")
 
 def main():
-    import argparse
-    # Get the directory where the script is located
     base_dir = os.path.dirname(os.path.abspath(__file__))
 
     parser = argparse.ArgumentParser(description="Evolution Stables Asset Library Generator")
-    parser.add_argument("--mode", choices=["mock", "comfyui"], default="mock", help="Generation mode")
+    parser.add_argument("--mode", choices=["mock", "local", "api"], default="mock", help="Generation mode")
+    parser.add_argument("--provider", choices=["comfyui", "replicate", "runway"], help="Generator provider")
+    parser.add_argument("--model", help="Model to use (overrides config)")
     parser.add_argument("--csv", default=os.path.join(base_dir, "asset-library-prompts.csv"), help="Path to prompts CSV")
     parser.add_argument("--output", default=os.path.join(base_dir, "asset-library"), help="Output directory")
     parser.add_argument("--limit", type=int, default=None, help="Limit number of assets to generate")
+    parser.add_argument("--dry-run", action="store_true", help="Validate setup without generating")
 
     args = parser.parse_args()
 
+    # 1. Load Config
+    config_path = os.path.join(base_dir, "config.yaml")
+    config = load_config(config_path)
+
+    # 2. Get Generator
+    try:
+        generator = get_generator(args.mode, args.provider, config)
+    except ValueError as e:
+        logger.error(e)
+        return
+
+    # 3. Validate and Health Check
+    if not generator.validate_config():
+        logger.error(f"Configuration validation failed for {args.mode}/{args.provider}")
+        return
+
+    if not generator.health_check():
+        logger.warning(f"Health check failed for {args.mode}/{args.provider}. Make sure the service is running.")
+        if args.mode != 'mock' and not args.dry_run:
+             logger.error("Aborting due to failed health check.")
+             return
+
+    if args.dry_run:
+        logger.info("Dry run complete. Setup looks good!")
+        return
+
+    # 4. Process Prompts
     am = AssetManager(args.csv, args.output)
-
-    if args.mode == "mock":
-        generator = MockGenerator()
-    else:
-        generator = ComfyUIGenerator()
-
     pending_assets = am.df[am.df['Status'] == 'pending']
     if args.limit:
         pending_assets = pending_assets.head(args.limit)
@@ -162,24 +189,24 @@ def main():
 
         logger.info(f"Processing Asset {asset_id} [{category}]")
 
-        # 1. Ensure directory
         category_dir = am.ensure_category_dir(category)
-
-        # 2. Update status to processing
         am.update_status(asset_id, 'processing')
 
-        # 3. Generate image
         padded_id = f"{int(asset_id):03d}"
         image_filename = f"{padded_id}_{shot_type}.jpg"
         image_path = os.path.join(category_dir, image_filename)
 
         try:
-            gen_id = generator.generate(prompt, image_path)
+            params = {}
+            if args.model:
+                params['model'] = args.model
 
-            # 4. Save metadata
-            rel_path = am.save_metadata({**row.to_dict(), 'Generation_ID': gen_id})
+            result = generator.generate(prompt, image_path, params)
 
-            # 5. Update status to completed
+            gen_id = result.get('generation_id')
+            gen_metadata = result.get('metadata', {})
+
+            rel_path = am.save_metadata({**row.to_dict(), 'Generation_ID': gen_id}, gen_metadata)
             am.update_status(asset_id, 'completed', asset_url=rel_path, generation_id=gen_id)
 
         except Exception as e:

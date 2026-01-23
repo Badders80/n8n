@@ -1,0 +1,15 @@
+comfyui:
+  endpoint: http://localhost:8188
+  model: flux-schnell
+  settings:
+    guidance_scale: 1.0
+    height: 1024
+    steps: 4
+    width: 1024
+  timeout: 120
+replicate:
+  api_key: YOUR_API_KEY_HERE
+  model: black-forest-labs/flux-schnell
+runway:
+  api_key: YOUR_API_KEY_HERE
+  model: gen-3

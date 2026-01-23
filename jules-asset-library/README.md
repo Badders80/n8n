@@ -1,67 +1,45 @@
 # Evolution Stables Asset Library Automation
 
-Automated system for generating, organizing, and tracking racing content assets.
+Automated system for generating, organizing, and tracking racing content assets. Now featuring a modular architecture for local GPU and API generation.
 
-## Features
-- **Automated Generation**: Orchestrates image generation via local ComfyUI or Mock mode.
-- **Auto-Organization**: Sorts assets into category folders based on prompts.
-- **Metadata Management**: Generates JSON metadata for every asset for easy search and indexing.
-- **Tracking**: Updates status and details in a central CSV (syncable to Google Sheets).
-- **Searchable**: Includes a helper script to find assets by tags, categories, or content.
+## 🚀 New in v1.1: Modular Architecture
+- **Local GPU Support**: Direct integration with ComfyUI for zero-cost generation on your RTX 3060.
+- **Pluggable Generators**: Easily switch between Mock, ComfyUI, Replicate, and Runway.
+- **Config Management**: Centralized `config.yaml` for all provider settings.
+- **One-Command Setup**: New `install.sh` for rapid deployment.
 
 ## Project Structure
 - `generate.py`: Main orchestration script.
-- `asset-library-prompts.csv`: Source of truth for prompts and status tracking.
-- `asset-library/`: Output directory for generated assets and metadata.
-- `helpers/search.py`: Utility for searching the library.
-- `helpers/gsync.py`: Template for Google Sheets synchronization.
-- `requirements.txt`: Python dependencies.
+- `generators/`: Pluggable generator modules (Mock, ComfyUI, API Stubs).
+- `asset-library-prompts.csv`: Source of truth for prompts and status.
+- `asset-library/`: Output directory for assets and metadata.
+- `helpers/`: Utility scripts (Search, GSheets Sync).
+- `install.sh`: Automated setup script.
 
-## Setup
-1. Install dependencies:
+## Quick Start
+1. **Setup**:
    ```bash
-   pip install -r requirements.txt
+   chmod +x install.sh
+   ./install.sh
    ```
-2. (Optional) Configure ComfyUI:
-   Ensure your ComfyUI instance is running (default: `127.0.0.1:8188`).
+2. **Generate Locally (ComfyUI)**:
+   ```bash
+   python generate.py --mode local --provider comfyui
+   ```
+3. **Generate via Mock (Testing)**:
+   ```bash
+   python generate.py --mode mock
+   ```
 
-## Usage
+## Documentation
+- [SETUP.md](SETUP.md): Detailed local installation and configuration guide.
+- [README_v1.md](README_v1.md): Original v1.0 documentation.
 
-### Generate Assets
-To run the generation process (using Mock mode by default):
-```bash
-python generate.py --mode mock
-```
-
-To use ComfyUI (prototype):
-```bash
-python generate.py --mode comfyui
-```
-
-### Search Assets
-```bash
-python helpers/search.py "thoroughbred"
-```
-
-### Sync to Google Sheets
-1. Place your `service_account.json` in the root of the project.
-2. Run:
-```bash
-python helpers/gsync.py --sheet "Evolution Stables Asset Library"
-```
-
-## Asset Metadata Format
+## Asset Metadata
 Each asset includes a `.json` file with:
-- ID
-- Filename (relative)
-- Prompt
-- Category
-- Shot Type
-- Tags
-- Created Date
-- Generation ID
+- Standard prompt and category data.
+- **Generation Metadata**: Specific details from the generator (e.g., model used, generation time, provider).
 
-## V1.0 Notes
-- Built for "Working > Perfect".
-- Currently supports local CSV tracking which can be easily imported to Google Sheets.
-- ComfyUI integration is a prototype structure; customize the `ComfyUIGenerator` class in `generate.py` with your specific workflows.
+## v1.1 Notes
+- **ComfyUI**: Optimized for Flux Schnell (4 steps) on local hardware.
+- **API Stubs**: Replicate and Runway stubs are ready for implementation once API keys are available.

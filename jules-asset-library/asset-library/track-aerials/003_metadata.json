@@ -12,7 +12,12 @@
     "drone"
   ],
   "asset_type": "image",
-  "created_date": "2026-01-23T10:12:36.484026",
+  "created_date": "2026-01-23T18:42:33.589799",
   "generation_id": "mock-gen-id",
-  "status": "completed"
+  "status": "completed",
+  "generation_metadata": {
+    "model": "mock-model",
+    "provider": "mock",
+    "status": "success"
+  }
 }
