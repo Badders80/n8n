@@ -1,0 +1,18 @@
+{
+  "id": 13,
+  "filename": "track-aerials/013_medium-shot.jpg",
+  "prompt": "Racing stewards in tower, binoculars focused on track, official race monitoring, professional environment",
+  "category": "track-aerials",
+  "shot_type": "medium-shot",
+  "tags": [
+    "officials",
+    "stewards",
+    "monitoring",
+    "professional",
+    "authority"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.396944",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

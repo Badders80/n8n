@@ -1,0 +1,18 @@
+{
+  "id": 5,
+  "filename": "finish-line/005_tight-shot.jpg",
+  "prompt": "Photo finish sequence, horses crossing finish line, nose-to-nose competition, photo finish camera angle, dramatic tension",
+  "category": "finish-line",
+  "shot_type": "tight-shot",
+  "tags": [
+    "finish",
+    "competition",
+    "photo-finish",
+    "tension",
+    "climax"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.238112",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

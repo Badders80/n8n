@@ -1,0 +1,18 @@
+{
+  "id": 19,
+  "filename": "paddock-scenes/019_close-up.jpg",
+  "prompt": "Close-up of horse being saddled, groom's hands adjusting equipment, pre-race preparation, detailed work",
+  "category": "paddock-scenes",
+  "shot_type": "close-up",
+  "tags": [
+    "preparation",
+    "saddling",
+    "groom",
+    "detail",
+    "craft"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.513058",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

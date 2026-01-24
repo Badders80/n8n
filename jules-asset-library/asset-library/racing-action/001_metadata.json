@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "filename": "racing-action/001_wide-shot.jpg",
+  "prompt": "Thoroughbred racehorse in full gallop on grass track, powerful legs extended, muscles defined, golden hour lighting, dynamic motion blur on background, professional sports photography",
+  "category": "racing-action",
+  "shot_type": "wide-shot",
+  "tags": [
+    "racing",
+    "action",
+    "gallop",
+    "thoroughbred",
+    "grass-track"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:17:13.181202",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

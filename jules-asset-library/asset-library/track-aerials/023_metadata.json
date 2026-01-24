@@ -1,0 +1,18 @@
+{
+  "id": 23,
+  "filename": "track-aerials/023_wide-shot.jpg",
+  "prompt": "Racetrack maintenance crew grooming track surface, early morning preparation, track quality, behind-scenes",
+  "category": "track-aerials",
+  "shot_type": "wide-shot",
+  "tags": [
+    "maintenance",
+    "preparation",
+    "track",
+    "behind-scenes",
+    "quality"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.589502",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

@@ -6,3 +6,12 @@ n8n_data/
 *.sqlite-shm
 *.sqlite-wal
 *.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+config.yaml
+service_account.json

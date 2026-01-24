@@ -1,0 +1,6 @@
+pandas
+requests
+Pillow
+pyyaml
+gspread
+oauth2client

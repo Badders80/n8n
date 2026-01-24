@@ -1,0 +1,18 @@
+{
+  "id": 11,
+  "filename": "racing-action/011_tracking-shot.jpg",
+  "prompt": "Pack of horses racing around the bend, tight formation, colorful silks visible, dynamic angle, speed blur",
+  "category": "racing-action",
+  "shot_type": "tracking-shot",
+  "tags": [
+    "pack",
+    "racing",
+    "bend",
+    "formation",
+    "speed"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.357637",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

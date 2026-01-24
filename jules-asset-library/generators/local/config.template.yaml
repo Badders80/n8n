@@ -1,0 +1,9 @@
+comfyui:
+  endpoint: http://localhost:8188
+  model: flux-schnell  # or flux-dev
+  timeout: 120
+  settings:
+    width: 1024
+    height: 1024
+    steps: 4
+    guidance_scale: 1.0

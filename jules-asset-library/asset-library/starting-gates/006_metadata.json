@@ -1,0 +1,18 @@
+{
+  "id": 6,
+  "filename": "starting-gates/006_wide-shot.jpg",
+  "prompt": "Starting gates opening, horses bursting forward, explosive start, wide angle, capturing all horses, dust and energy",
+  "category": "starting-gates",
+  "shot_type": "wide-shot",
+  "tags": [
+    "start",
+    "gates",
+    "explosive",
+    "beginning",
+    "energy"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.258727",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

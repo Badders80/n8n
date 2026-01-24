@@ -1,0 +1,7 @@
+replicate:
+  api_key: YOUR_API_KEY_HERE
+  model: black-forest-labs/flux-schnell
+
+runway:
+  api_key: YOUR_API_KEY_HERE
+  model: gen-3

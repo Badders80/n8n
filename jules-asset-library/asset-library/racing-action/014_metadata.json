@@ -1,0 +1,18 @@
+{
+  "id": 14,
+  "filename": "racing-action/014_ground-level.jpg",
+  "prompt": "Slow motion of horse hooves hitting turf, dirt flying, powerful legs, ground-level perspective, impact detail",
+  "category": "racing-action",
+  "shot_type": "ground-level",
+  "tags": [
+    "detail",
+    "hooves",
+    "power",
+    "slow-motion",
+    "impact"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.415774",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}

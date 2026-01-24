@@ -1,0 +1,18 @@
+{
+  "id": 21,
+  "filename": "training-footage/021_wide-shot.jpg",
+  "prompt": "Horse and jockey in morning workout, misty track, training routine, peaceful atmosphere, dawn lighting",
+  "category": "training-footage",
+  "shot_type": "wide-shot",
+  "tags": [
+    "training",
+    "morning",
+    "workout",
+    "routine",
+    "dawn"
+  ],
+  "asset_type": "image",
+  "created_date": "2026-01-23T10:12:59.551303",
+  "generation_id": "mock-gen-id",
+  "status": "completed"
+}
